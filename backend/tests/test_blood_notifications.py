@@ -149,7 +149,7 @@ def test_donor_yes_no_and_missed(outbox, blood_doctor, monkeypatch):
     assert db.get_blood_campaign(cid)["status"] == "stopped"
     donor_sms = _texts_to(outbox, yes["phone"])
     assert donor_sms == [
-        "CareSync BloodConnect: Thank you for agreeing to donate O+ blood. Please go to KIMS, Ward 4 "
+        "CareLine BloodConnect: Thank you for agreeing to donate O+ blood. Please go to KIMS, Ward 4 "
         f"(KIMS Hospital, Hubli) and ask for Nurse Rekha {contact}."
     ]
     assert _texts_to(outbox, no["phone"]) == []  # never message someone who declined

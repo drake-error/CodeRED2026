@@ -318,7 +318,7 @@ def sync_appointment(appointment_id: str) -> None:
         body = {
             "summary": f"Appointment: {appt['patient_name'] or 'Patient'}",
             "description": (
-                f"{(appt['consultation_type'] or '').replace('_', ' ').title()} consultation booked via CareSync AI.\n"
+                f"{(appt['consultation_type'] or '').replace('_', ' ').title()} consultation booked via CareLine.\n"
                 f"Patient phone: {appt['patient_phone'] or '-'}"
             ),
             **times,

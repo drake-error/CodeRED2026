@@ -1344,7 +1344,7 @@ function FlowContent() {
               width={32}
               height={32}
             />
-            CareSync AI
+            CareLine AI
           </Link>
           <span className="text-muted-foreground text-sm">/</span>
           <span className="text-muted-foreground text-sm">

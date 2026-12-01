@@ -83,7 +83,7 @@ export function Hero() {
                 style={{ animationDelay: "0.6s" }}
               >
                 From patient outreach and follow-ups to scheduling and referrals -
-                CareSync AI automates every step so nothing falls through the cracks.
+                CareLine AI automates every step so nothing falls through the cracks.
               </p>
             </div>
 

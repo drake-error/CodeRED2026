@@ -133,7 +133,7 @@ def _geocode_plain_location(location_text: str) -> tuple[float | None, float | N
         with httpx.Client(timeout=3.5) as client:
             headers = {
                 # Nominatim requires a non-default identifying user-agent.
-                "User-Agent": "CareSync-AI/1.0 (blood-campaign-geocoder)",
+                "User-Agent": "CareLine-AI/1.0 (blood-campaign-geocoder)",
                 "Accept-Language": "en",
             }
             best_match: tuple[float, float, float] | None = None
@@ -688,7 +688,7 @@ async def _process_donor_attempt(
         call_result = await initiate_outbound_call(
             patient_phone=donor["phone_number"],
             patient_name=donor["name"],
-            doctor_name="CareSync Blood Support",
+            doctor_name="CareLine Blood Support",
             doctor_specialty="Emergency Blood Coordination",
             lab_result_summary=(
                 f"Required blood type: {campaign['blood_type']} ({component_label})"

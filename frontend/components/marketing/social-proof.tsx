@@ -5,7 +5,7 @@ export function SocialProof() {
         <blockquote>
           <p className="font-serif text-xl leading-relaxed tracking-tight text-foreground md:text-2xl">
             &ldquo;We used to spend two hours a day calling patients about lab
-            results. With CareSync AI, those calls happen automatically — and our
+            results. With CareLine AI, those calls happen automatically — and our
             no-show rate dropped by a third in the first month.&rdquo;
           </p>
         </blockquote>

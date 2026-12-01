@@ -20,7 +20,7 @@ const features = [
   {
     tag: "Outreach",
     title: "Multi-channel Follow-ups",
-    body: "If a call is unanswered, CareSync queues an SMS or email follow-up automatically — with configurable retry intervals and escalation rules.",
+    body: "If a call is unanswered, CareLine queues an SMS or email follow-up automatically — with configurable retry intervals and escalation rules.",
     detail: "SMS, Email, Voice",
   },
 ];
@@ -38,7 +38,7 @@ export function FeaturesSection() {
             </p>
           </div>
           <h2 className="font-serif text-[clamp(1.8rem,3.5vw,2.8rem)] text-[#2C2420] tracking-tight">
-            What CareSync does
+            What CareLine does
           </h2>
         </div>
 

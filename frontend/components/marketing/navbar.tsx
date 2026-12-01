@@ -44,7 +44,7 @@ export function Navbar() {
             </svg>
           </div>
           <span className="font-serif text-[1.1rem] tracking-wide text-[#2C2420] leading-none">
-            CareSync AI
+            CareLine AI
           </span>
         </Link>
 

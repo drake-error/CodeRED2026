@@ -15,7 +15,7 @@ Do NOT paste this file: it is setup documentation, not a prompt.
 
 Set the first message to something neutral that fits both call types:
 
-> Hello {{patient_name}}, this is BloodConnect calling from CareSync on behalf of {{hospital_name}}. We have an urgent blood request. Do you have a moment?
+> Hello {{patient_name}}, this is BloodConnect calling from CareLine on behalf of {{hospital_name}}. We have an urgent blood request. Do you have a moment?
 
 ## Data collection fields (Analysis tab)
 

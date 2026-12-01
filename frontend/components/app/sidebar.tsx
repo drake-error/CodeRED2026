@@ -31,7 +31,7 @@ export function Sidebar() {
       <div className="flex h-16 items-center px-6">
         <Link href="/" className="flex items-center gap-2 font-serif text-2xl tracking-tight text-sidebar-foreground">
           <Image src="/assets/Clarus.png" alt="Clarus" width={32} height={32} />
-          CareSync AI
+          CareLine AI
         </Link>
       </div>
 

@@ -65,17 +65,17 @@ async def send_email(
 
 
 async def send_otp_email(to_email: str, otp_code: str, purpose: str) -> dict[str, Any]:
-    subject = f"Your CareSync {purpose.replace('_', ' ').title()} OTP"
+    subject = f"Your CareLine {purpose.replace('_', ' ').title()} OTP"
     html = (
         "<div style='font-family: Arial, sans-serif; line-height: 1.4;'>"
-        "<h2>CareSync Verification Code</h2>"
+        "<h2>CareLine Verification Code</h2>"
         f"<p>Your one-time password is <strong>{otp_code}</strong>.</p>"
         "<p>This code expires in 10 minutes.</p>"
         "<p>If you did not request this, you can ignore this email.</p>"
         "</div>"
     )
     text = (
-        f"CareSync OTP for {purpose}: {otp_code}. "
+        f"CareLine OTP for {purpose}: {otp_code}. "
         "This code expires in 10 minutes."
     )
     return await send_email(to_email=to_email, subject=subject, html=html, text=text)
@@ -84,7 +84,7 @@ async def send_otp_email(to_email: str, otp_code: str, purpose: str) -> dict[str
 async def send_notification_email(to_email: str, subject: str, message: str) -> dict[str, Any]:
     html = (
         "<div style='font-family: Arial, sans-serif; line-height: 1.4;'>"
-        "<h2>CareSync Notification</h2>"
+        "<h2>CareLine Notification</h2>"
         f"<p>{message}</p>"
         "</div>"
     )
@@ -182,7 +182,7 @@ def send_appointment_confirmation_sync(appointment_id: str, rescheduled_from: st
     )
     html = (
         "<div style='font-family:Arial,sans-serif;line-height:1.5;color:#2C2420;max-width:520px'>"
-        "<h2 style='margin:0 0 12px'>CareSync AI</h2>"
+        "<h2 style='margin:0 0 12px'>CareLine</h2>"
         f"<p>Hello {escape(ctx['patient_name'] or 'there')},</p>"
         f"<p>{escape(intro)}</p>"
         f"<table style='border-collapse:collapse;margin:12px 0'>{rows_html}</table>"

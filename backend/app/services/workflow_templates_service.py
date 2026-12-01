@@ -204,7 +204,7 @@ TEMPLATES: list[dict[str, Any]] = [
         "use_case": "Onboarding automation",
         "nodes": [
             _n("o1", "new_patient_registered", "New Patient Registered", "Trigger on patient creation", "trigger", 260, 40),
-            _n("o2", "send_sms", "Send SMS", "Welcome SMS", "action", 260, 180, {"message": "Welcome to CareSync. We will guide your first consultation journey."}),
+            _n("o2", "send_sms", "Send SMS", "Welcome SMS", "action", 260, 180, {"message": "Welcome to CareLine. We will guide your first consultation journey."}),
             _n("o3", "assign_to_staff", "Assign to Staff", "Assign onboarding task", "action", 260, 320, {"staff_id": "front_desk", "task_type": "onboarding_call", "due_date": ""}),
             _n("o4", "schedule_appointment", "Schedule Appointment", "Create first consultation slot", "action", 260, 460),
             _n("o5", "send_summary_to_doctor", "Send Summary to Doctor", "Inform doctor about new onboarding", "endpoint", 260, 600),

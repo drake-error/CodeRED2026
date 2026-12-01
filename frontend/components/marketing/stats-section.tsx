@@ -60,7 +60,7 @@ export function StatsSection() {
           <span className="font-serif text-5xl leading-none text-[#D4C9BB] select-none">&ldquo;</span>
           <div>
             <p className="font-serif text-[1.25rem] leading-[1.55] text-[#2C2420] max-w-2xl italic">
-              CareSync AI reduced our no-show rate by a third in the first ninety days.
+              CareLine AI reduced our no-show rate by a third in the first ninety days.
               The AI calls are indistinguishable from a real coordinator.
             </p>
             <p className="mt-5 text-[12px] tracking-[0.1em] uppercase text-[#8C7B70]">

@@ -150,15 +150,15 @@ def build_sms(
     reason_text = f" Reason: {reason.strip()[:80]}." if reason and reason.strip() else ""
 
     if event == "booked":
-        text = f"CareSync: Your appointment with {doctor} is confirmed for {when}."
+        text = f"CareLine: Your appointment with {doctor} is confirmed for {when}."
         if link:
             text += f" Manage: {link}"
     elif event == "rescheduled":
-        text = f"CareSync: Your appointment with {doctor} is moved to {when}"
+        text = f"CareLine: Your appointment with {doctor} is moved to {when}"
         text += f" (was {_when(previous_start)})." if previous_start else "."
     elif event == "moved":
         text = (
-            f"CareSync: {doctor} is unavailable at your original time, so your appointment "
+            f"CareLine: {doctor} is unavailable at your original time, so your appointment "
             f"is moved to {when}."
         )
         if previous_start:
@@ -166,10 +166,10 @@ def build_sms(
         text += " Reply or call the clinic if this doesn't suit you."
     else:  # cancelled
         if cancelled_by == "patient":
-            text = f"CareSync: Your appointment with {doctor} on {when} is cancelled."
+            text = f"CareLine: Your appointment with {doctor} on {when} is cancelled."
         else:
             text = (
-                f"CareSync: Sorry, your appointment with {doctor} on {when} was cancelled "
+                f"CareLine: Sorry, your appointment with {doctor} on {when} was cancelled "
                 f"by the clinic.{reason_text} Please book a new time"
             )
             text += f": {link}" if link else "."
@@ -210,7 +210,7 @@ def _cancel_or_move_email(
 
     html = (
         "<div style='font-family:Arial,sans-serif;line-height:1.5;color:#2C2420;max-width:520px'>"
-        "<h2 style='margin:0 0 12px'>CareSync AI</h2>"
+        "<h2 style='margin:0 0 12px'>CareLine</h2>"
         f"<p>Hello {escape(name)},</p>"
         + "".join(f"<p>{escape(line)}</p>" for line in lines)
         + f"<p><a href='{escape(link)}'>Open your patient portal</a></p>"

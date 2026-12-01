@@ -42,7 +42,7 @@ LANGUAGE_CODES = {
 DEFAULT_LANGUAGE = "en"
 
 FIRST_MESSAGE = (
-    "Hi {{patient_name}}, this is CareSync calling about your appointment with "
+    "Hi {{patient_name}}, this is CareLine calling about your appointment with "
     "Dr. {{doctor_name}}. Which language would you like to continue in: English, "
     "Hindi, Kannada, Gujarati, Tamil, Telugu, Malayalam, Marathi, Punjabi, Odia, "
     "Assamese, or Sindhi? आप किस भाषा में बात करना चाहेंगे?"
@@ -52,12 +52,12 @@ FIRST_MESSAGE = (
 # existing presets (greeting + date question).
 NEW_PRESET_FIRST_MESSAGES = {
     "hi": (
-        "नमस्ते {{patient_name}}, यह CareSync की ओर से डॉ. {{doctor_name}} के साथ "
+        "नमस्ते {{patient_name}}, यह CareLine की ओर से डॉ. {{doctor_name}} के साथ "
         "आपकी अपॉइंटमेंट के बारे में कॉल है। आप अपनी अपॉइंटमेंट किस तारीख को लेना चाहेंगे?"
     ),
     "kn": (
         "ನಮಸ್ಕಾರ {{patient_name}}, ಡಾ. {{doctor_name}} ಅವರೊಂದಿಗಿನ ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ "
-        "ಬಗ್ಗೆ CareSync ಇಂದ ಕರೆ ಮಾಡುತ್ತಿದ್ದೇವೆ. ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಯಾವ ದಿನಾಂಕದಂದು ಬೇಕು?"
+        "ಬಗ್ಗೆ CareLine ಇಂದ ಕರೆ ಮಾಡುತ್ತಿದ್ದೇವೆ. ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಯಾವ ದಿನಾಂಕದಂದು ಬೇಕು?"
     ),
 }
 

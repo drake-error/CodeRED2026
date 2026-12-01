@@ -1,6 +1,6 @@
-# CareSync AI
+# CareLine
 
-CareSync AI is a clinical follow-up automation platform. Clinics build workflows that react to events such as a lab result arriving or a missed appointment, and the platform carries out the next steps: an AI voice call to the patient, booking a slot with the doctor, emailing the report, or alerting staff.
+CareLine is a clinical follow-up automation platform. Clinics build workflows that react to events such as a lab result arriving or a missed appointment, and the platform carries out the next steps: an AI voice call to the patient, booking a slot with the doctor, emailing the report, or alerting staff.
 
 ```
 Trigger  →  Condition  →  Action  →  Output
@@ -8,7 +8,7 @@ lab result    value out     AI call +     transcript +
 uploaded      of range      book slot     doctor summary
 ```
 
-**Contents:** [Features](#features) · [How CareSync works](#how-caresync-works) · [Tech stack](#tech-stack) · [Project structure](#project-structure) · [Getting started](#getting-started) · [Known limitations](#known-limitations)
+**Contents:** [Features](#features) · [How CareLine works](#how-caresync-works) · [Tech stack](#tech-stack) · [Project structure](#project-structure) · [Getting started](#getting-started) · [Known limitations](#known-limitations)
 
 ---
 
@@ -37,7 +37,7 @@ uploaded      of range      book slot     doctor summary
 
 ---
 
-## How CareSync works
+## How CareLine works
 
 The big picture: a **clinical event** (a lab report, a missed appointment) starts a **workflow**. The workflow engine walks the doctor's node graph, and its actions reach the patient by **AI phone call**, SMS or email. The patient's answer on the call turns into a **booked appointment**. If no booking happens, the **follow-up scheduler** tries again later.
 
@@ -392,6 +392,6 @@ Open **http://localhost:3000**. To point the frontend at another backend, set `N
 
 - **Twilio trial accounts** can only call verified numbers and play a "press any key" message before each call. If the patient doesn't press a key, the call ends before the AI agent speaks.
 - **Webhooks need a public URL.** On `localhost`, call results arrive through the 30-second poller instead of `/api/elevenlabs/webhook`.
-- **Calendar events** are only created by the `schedule_appointment` node when a confirmed date is already known. Bookings made from a call are stored as appointments in CareSync.
+- **Calendar events** are only created by the `schedule_appointment` node when a confirmed date is already known. Bookings made from a call are stored as appointments in CareLine.
 - **Text PDFs use the built-in parser first**, which can misread multi-line names or test names that contain digits (for example "HbA1c"). Gemini is used only when that parser finds little data, or for photos.
 - **Passwords are stored in plain text** in this version (see [PRODUCT_DIRECTION.md](PRODUCT_DIRECTION.md)). Use test credentials only.

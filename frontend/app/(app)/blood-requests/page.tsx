@@ -412,7 +412,7 @@ export default function BloodRequestsPage() {
       <div>
         <h1 className="text-2xl font-semibold">Blood Requests</h1>
         <p className="text-sm text-muted-foreground">
-          Tell us what the patient needs. CareSync calls donors or blood-storing organizations within {RADIUS_KM} km, nearest first, until enough confirm.
+          Tell us what the patient needs. CareLine calls donors or blood-storing organizations within {RADIUS_KM} km, nearest first, until enough confirm.
         </p>
       </div>
 

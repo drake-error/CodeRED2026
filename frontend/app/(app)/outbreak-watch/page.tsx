@@ -305,7 +305,7 @@ export default function OutbreakWatchPage() {
           </p>
           <h1 className="mt-1 text-2xl font-semibold">Outbreak Watch</h1>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            Symptoms patients mention on AI calls, grouped by area. CareSync flags a neighbourhood when this
+            Symptoms patients mention on AI calls, grouped by area. CareLine flags a neighbourhood when this
             week&apos;s cases are well above its own normal, often days before clinics see the rise.
           </p>
         </div>
@@ -625,7 +625,7 @@ function HowItWorks() {
     {
       icon: PhoneCall,
       title: "Listen",
-      text: "After each AI call, CareSync reads what the patient said (English, Hindi or Kannada) and notes symptoms. Denials like “no fever” or “bukhar nahi” are ignored.",
+      text: "After each AI call, CareLine reads what the patient said (English, Hindi or Kannada) and notes symptoms. Denials like “no fever” or “bukhar nahi” are ignored.",
     },
     {
       icon: Activity,

@@ -231,24 +231,24 @@ def notify_attempt_sync(attempt_id: str) -> dict[str, str]:
         units_text = f"{units} unit(s) of " if units else ""
         result["target"] = _send_sms(
             cid, attempt_id, "org_accepted", attempt.get("target_phone"),
-            f"CareSync BloodConnect: Thank you for confirming {units_text}{labels['blood']} for "
+            f"CareLine BloodConnect: Thank you for confirming {units_text}{labels['blood']} for "
             f"{labels['hospital']}. Please coordinate with {labels['contact']}.",
         )
         result["contact"] = _send_sms(
             cid, attempt_id, "contact_update", campaign.get("contact_phone"),
-            f"CareSync: {attempt.get('target_name')} confirmed {units_text}{labels['blood']} for your "
+            f"CareLine: {attempt.get('target_name')} confirmed {units_text}{labels['blood']} for your "
             f"request. Phone: {attempt.get('target_phone')}.",
         )
     elif accepted:
         where = f"{labels['hospital']} ({labels['location']})" if labels["location"] else labels["hospital"]
         result["target"] = _send_sms(
             cid, attempt_id, "donor_accepted", attempt.get("target_phone"),
-            f"CareSync BloodConnect: Thank you for agreeing to donate {labels['blood_type']} blood. "
+            f"CareLine BloodConnect: Thank you for agreeing to donate {labels['blood_type']} blood. "
             f"Please go to {where} and ask for {labels['contact']}.",
         )
         result["contact"] = _send_sms(
             cid, attempt_id, "contact_update", campaign.get("contact_phone"),
-            f"CareSync: Donor {attempt.get('target_name')} ({attempt.get('donor_blood_type') or labels['blood_type']}, "
+            f"CareLine: Donor {attempt.get('target_name')} ({attempt.get('donor_blood_type') or labels['blood_type']}, "
             f"{attempt.get('target_phone')}) agreed to donate for your {labels['blood']} request.",
         )
     elif (
@@ -259,7 +259,7 @@ def notify_attempt_sync(attempt_id: str) -> dict[str, str]:
     ):
         result["target"] = _send_sms(
             cid, attempt_id, "donor_missed", attempt.get("target_phone"),
-            f"CareSync BloodConnect: We tried to call you. A patient at {labels['hospital']} urgently "
+            f"CareLine BloodConnect: We tried to call you. A patient at {labels['hospital']} urgently "
             f"needs {labels['blood']} and your blood group matches. If you can donate, please call "
             f"{labels['contact']}. Thank you.",
         )
@@ -281,7 +281,7 @@ def notify_campaign_summary_sync(campaign_id: str) -> dict[str, str]:
     if not yes:
         result["contact"] = _send_sms(
             campaign_id, None, "contact_summary", campaign.get("contact_phone"),
-            f"CareSync: No donor or blood bank has confirmed your {labels['blood']} request yet "
+            f"CareLine: No donor or blood bank has confirmed your {labels['blood']} request yet "
             f"({called} contacted). Please arrange blood through your blood bank.",
         )
 
@@ -299,7 +299,7 @@ def notify_campaign_summary_sync(campaign_id: str) -> dict[str, str]:
     )
     html = (
         "<div style='font-family:Arial,sans-serif;line-height:1.5;color:#2C2420;max-width:560px'>"
-        "<h2 style='margin:0 0 12px'>CareSync BloodConnect</h2>"
+        "<h2 style='margin:0 0 12px'>CareLine BloodConnect</h2>"
         f"<p>{escape(intro)}</p>"
         + (
             "<p><strong>Confirmed:</strong></p><ul>" + "".join(f"<li>{escape(line)}</li>" for line in lines) + "</ul>"

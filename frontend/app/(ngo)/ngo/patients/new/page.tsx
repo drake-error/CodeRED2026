@@ -21,7 +21,7 @@ export default function NewNgoPatientPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader
         title="Register patient"
-        description="The patient is added to CareSync and assigned to the selected doctor. No calls or messages are sent automatically."
+        description="The patient is added to CareLine and assigned to the selected doctor. No calls or messages are sent automatically."
       />
       <NgoPatientForm
         onSubmit={submit}

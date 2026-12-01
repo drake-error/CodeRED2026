@@ -25,9 +25,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CareSync AI — Clinical Workflow Automation",
+  title: "CareLine AI — Clinical Workflow Automation",
   description:
-    "Automate clinical workflows with event-driven triggers. When a clinical event occurs, CareSync AI contacts patients, books appointments, and coordinates follow-ups automatically — in under 5 minutes.",
+    "Automate clinical workflows with event-driven triggers. When a clinical event occurs, CareLine AI contacts patients, books appointments, and coordinates follow-ups automatically — in under 5 minutes.",
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },

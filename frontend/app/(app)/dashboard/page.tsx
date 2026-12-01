@@ -487,7 +487,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Right: CareSync AI Insights + RAF + stepper */}
+          {/* Right: CareLine AI Insights + RAF + stepper */}
           <div className="space-y-4">
             <div className="rounded-xl border border-primary/20 bg-card p-4">
               <div className="mb-4 flex items-center gap-2">
@@ -495,7 +495,7 @@ export default function DashboardPage() {
                   <Lightbulb className="size-4 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold">CareSync AI Insights</h3>
+                  <h3 className="text-sm font-semibold">CareLine AI Insights</h3>
                   <p className="text-[11px] text-muted-foreground">{reviewNeeded.length} gap{reviewNeeded.length !== 1 ? "s" : ""} identified</p>
                 </div>
               </div>

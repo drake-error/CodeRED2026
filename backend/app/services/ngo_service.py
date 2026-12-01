@@ -612,7 +612,7 @@ def _parse_dob(raw: str) -> date:
 
 
 def normalize_patient_phone(raw: Any) -> str:
-    """Existing CareSync normalization (+91 + 10 digits) without silent truncation."""
+    """Existing CareLine normalization (+91 + 10 digits) without silent truncation."""
     digits = re.sub(r"\D", "", str(raw or ""))
     valid_shapes = (
         len(digits) == 10
@@ -705,7 +705,7 @@ def find_duplicate(cur, ngo_id: str, normalized: dict[str, Any]) -> dict[str, An
         dates of birth match or one is missing -> always skipped.
       * review: same NGO and same phone with a different name, same NGO and
         same name + DOB with a different phone, or a patient elsewhere in
-        CareSync with the same name + phone -> needs explicit approval.
+        CareLine with the same name + phone -> needs explicit approval.
     Matches outside the NGO never expose the other record.
     """
     phone_key = _phone_key(normalized["phone"])
@@ -769,7 +769,7 @@ def find_duplicate(cur, ngo_id: str, normalized: dict[str, Any]) -> dict[str, An
     if cur.fetchone():
         return {
             "kind": "review",
-            "reason": "A patient with the same name and phone may already exist in CareSync",
+            "reason": "A patient with the same name and phone may already exist in CareLine",
         }
     return None
 

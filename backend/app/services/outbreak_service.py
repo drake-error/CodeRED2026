@@ -11,7 +11,7 @@ Detection compares each area's last 7 days with that same area's previous 28
 days. Under a Poisson model of the baseline rate, an area is flagged when the
 week's count would happen by chance less than 5% (watch) or 1% (alert) of the
 time. A rise in dengue-like illness also feeds a platelet demand estimate for
-the blood side of CareSync.
+the blood side of CareLine.
 """
 
 import logging
@@ -220,7 +220,7 @@ _OVERPASS_URLS = (
     "https://overpass.private.coffee/api/interpreter",
 )
 # Both services require an identifying user agent.
-_OSM_HEADERS = {"User-Agent": "CareSync-AI/1.0 (outbreak-watch)", "Accept-Language": "en"}
+_OSM_HEADERS = {"User-Agent": "CareLine-AI/1.0 (outbreak-watch)", "Accept-Language": "en"}
 HUBLI_DHARWAD = "Hubli–Dharwad"
 _HUBLI_KEYS = {"hubli", "hubballi", "dharwad", "hubli-dharwad", "hubli dharwad", "hubballi-dharwad", "hubli–dharwad"}
 # Search for neighbourhoods within this distance (degrees, ~13 km) of the city centre.
@@ -607,7 +607,7 @@ def build_brief(summary: dict[str, Any]) -> str:
     """Plain-text situation report for a district health officer. Aggregates only, no patient details."""
     flagged = [s for s in summary["signals"] if s["level"] != "normal"]
     lines = [
-        f"CareSync Outbreak Watch: situation report for the {summary['window_days']} days to {summary['today']}",
+        f"CareLine Outbreak Watch: situation report for the {summary['window_days']} days to {summary['today']}",
         "",
         f"Symptom reports from AI follow-up calls this week: {summary['reports_in_window']}",
     ]

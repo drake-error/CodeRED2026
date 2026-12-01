@@ -421,7 +421,7 @@ async def _send_patient_report_summary_email(
         f"Next available appointment slots with Dr. {doctor_name}:\n"
         f"{slot_summary}\n\n"
         "If you would like to confirm a slot, please reply to this email or contact the clinic.\n\n"
-        "Regards,\nCareSync"
+        "Regards,\nCareLine"
     )
 
     lab_rows_html = "".join(
@@ -477,7 +477,7 @@ async def _send_patient_report_summary_email(
         "<div style='font-family:Segoe UI,Arial,sans-serif;background:#f8fafc;padding:24px'>"
         "<div style='max-width:760px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden'>"
         "<div style='padding:20px 24px;background:linear-gradient(90deg,#0f172a,#1e293b);color:#ffffff'>"
-        "<h2 style='margin:0;font-size:20px'>CareSync Clinical Summary</h2>"
+        "<h2 style='margin:0;font-size:20px'>CareLine Clinical Summary</h2>"
         f"<p style='margin:8px 0 0;font-size:13px;opacity:0.9'>Uploaded report: {file_name}</p>"
         "</div>"
         "<div style='padding:20px 24px'>"
@@ -2925,7 +2925,7 @@ async def _auto_poll_call_result(
                             confirmed_date=confirmed_date,
                             confirmed_time=confirmed_time,
                             notes=(
-                                "Scheduled via CareSync AI workflow after call confirmation. "
+                                "Scheduled via CareLine workflow after call confirmation. "
                                 f"Outcome: {call_outcome}"
                             ),
                             report_id=_auto_poll_report_id or None,
@@ -3627,7 +3627,7 @@ async def elevenlabs_webhook(request: Request):
                 confirmed_date=confirmed_date,
                 confirmed_time=confirmed_time,
                 notes=(
-                    "Scheduled via CareSync AI workflow after call confirmation. "
+                    "Scheduled via CareLine workflow after call confirmation. "
                     f"Outcome: {call_outcome}"
                 ),
                 report_id=report_id or None,
@@ -4313,7 +4313,7 @@ async def check_call_status(log_id: str):
                 confirmed_date=confirmed_date,
                 confirmed_time=confirmed_time,
                 notes=(
-                    "Scheduled via CareSync AI workflow after call confirmation. "
+                    "Scheduled via CareLine workflow after call confirmation. "
                     f"Outcome: {call_outcome}"
                 ),
                 report_id=report_id or None,

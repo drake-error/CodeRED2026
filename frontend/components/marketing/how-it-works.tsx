@@ -4,7 +4,7 @@ const steps = [
   {
     index: "01",
     title: "Clinical Event Fires",
-    body: "A lab result arrives, an appointment is missed, a prescription nears expiry. CareSync detects the trigger in real time.",
+    body: "A lab result arrives, an appointment is missed, a prescription nears expiry. CareLine detects the trigger in real time.",
   },
   {
     index: "02",
@@ -43,7 +43,7 @@ export function HowItWorks() {
               We automate the gap between clinical events and patient action.
             </h2>
             <p className="mt-6 max-w-md text-[15px] leading-[1.8] text-[#8C7B70]">
-              When something happens in your clinic — CareSync AI bridges the distance
+              When something happens in your clinic — CareLine AI bridges the distance
               to your patient so your staff doesn&apos;t have to.
             </p>
 

@@ -6,13 +6,13 @@ const team = [
     name: "Dr. Priya Nair",
     role: "General Practitioner",
     quote:
-      "We used to spend two hours a day calling patients about lab results. With CareSync AI, those calls happen automatically.",
+      "We used to spend two hours a day calling patients about lab results. With CareLine AI, those calls happen automatically.",
   },
   {
     name: "Sarah M.",
     role: "Clinic Administrator",
     quote:
-      "Managing scheduling for three physicians meant constant phone calls. CareSync AI gave us our day back.",
+      "Managing scheduling for three physicians meant constant phone calls. CareLine AI gave us our day back.",
   },
   {
     name: "James T.",
@@ -40,7 +40,7 @@ export default function AboutPage() {
       <section className="py-28 md:py-40">
         <div className="mx-auto max-w-7xl px-6">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-            About CareSync AI
+            About CareLine AI
           </p>
           <h1 className="mt-6 max-w-4xl font-serif text-5xl leading-tight tracking-tight md:text-7xl">
             We believe no patient should wait for a follow-up that{" "}
@@ -48,7 +48,7 @@ export default function AboutPage() {
           </h1>
           <div className="mt-10 h-px w-full max-w-md bg-border" />
           <p className="mt-8 max-w-lg text-base leading-relaxed text-muted-foreground">
-            CareSync AI is an intelligent clinical workflow automation platform that
+            CareLine AI is an intelligent clinical workflow automation platform that
             enables healthcare providers to configure event-driven triggers tied
             to patient records and medical data. When a predefined condition is
             met — such as a lab result arriving, a missed appointment, or an

@@ -81,7 +81,7 @@ export default function ContactPage() {
                   <input
                     type="hidden"
                     name="subject"
-                    value="New Contact Form Submission — CareSync AI"
+                    value="New Contact Form Submission — CareLine AI"
                   />
 
                   <div className="grid gap-6 md:grid-cols-2">

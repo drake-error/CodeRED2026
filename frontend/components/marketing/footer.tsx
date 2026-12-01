@@ -32,7 +32,7 @@ export function Footer() {
                 <path d="M14 7v14M7 14h14" stroke="#2C2420" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
               <span className="font-serif text-lg tracking-wide text-[#2C2420]">
-                CareSync AI
+                CareLine AI
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-[13px] leading-[1.75] text-[#8C7B70]">
@@ -113,7 +113,7 @@ export function Footer() {
       <div className="border-t border-[#E8E2D9]">
         <div className="mx-auto max-w-7xl px-8 py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[11px] tracking-[0.08em] text-[#A0907F]">
-            &copy; {new Date().getFullYear()} CareSync AI Inc. All rights reserved.
+            &copy; {new Date().getFullYear()} CareLine AI Inc. All rights reserved.
           </p>
           <p className="text-[11px] tracking-[0.06em] text-[#A0907F]">
             Built for clinics that care about their patients.

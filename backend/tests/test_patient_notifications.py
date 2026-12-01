@@ -91,7 +91,7 @@ def test_booking_sends_sms_and_email(outbox, clinic):
     assert len(outbox["sms"]) == 1
     to, body = outbox["sms"][0]
     assert to == f"+91{clinic['phone']}"
-    assert body == "CareSync: Your appointment with Dr. Asha Rao is confirmed for Tue 4 Mar, 10:30 AM."
+    assert body == "CareLine: Your appointment with Dr. Asha Rao is confirmed for Tue 4 Mar, 10:30 AM."
     assert len(outbox["email"]) == 1
     assert outbox["email"][0][0] == clinic["email"]
     assert outbox["email"][0][1].startswith("Appointment confirmed")
@@ -107,7 +107,7 @@ def test_patient_reschedule_notifies_once_with_old_and_new_time(outbox, clinic):
     db.reschedule_appointment_for_patient_portal(clinic["auth_user_id"], str(appointment["id"]), clinic["slots"][1])
     # One "moved" message, not a cancellation for the old slot plus a new booking.
     assert [b for _, b in outbox["sms"]] == [
-        "CareSync: Your appointment with Dr. Asha Rao is moved to Wed 5 Mar, 10:30 AM (was Tue 4 Mar, 10:30 AM)."
+        "CareLine: Your appointment with Dr. Asha Rao is moved to Wed 5 Mar, 10:30 AM (was Tue 4 Mar, 10:30 AM)."
     ]
     assert len(outbox["email"]) == 1 and outbox["email"][0][1].startswith("Appointment rescheduled")
 
@@ -120,7 +120,7 @@ def test_patient_cancel_confirms_cancellation(outbox, clinic):
     outbox["email"].clear()
 
     db.cancel_appointment_for_patient_portal(clinic["auth_user_id"], str(appointment["id"]))
-    assert [b for _, b in outbox["sms"]] == ["CareSync: Your appointment with Dr. Asha Rao on Tue 4 Mar, 10:30 AM is cancelled."]
+    assert [b for _, b in outbox["sms"]] == ["CareLine: Your appointment with Dr. Asha Rao on Tue 4 Mar, 10:30 AM is cancelled."]
     assert outbox["email"][0][1] == "Appointment cancelled: Tue 4 Mar, 10:30 AM"
 
     # Cancelling again does not notify twice.
@@ -154,7 +154,7 @@ def test_clinic_move_message(outbox, clinic):
     result = notification_service.notify_appointment_sync(str(appointment["id"]), "moved", previous_start=previous)
     assert result == {"sms": "sent", "email": "sent"}
     assert outbox["sms"][0][1].startswith(
-        "CareSync: Dr. Asha Rao is unavailable at your original time, so your appointment is moved to "
+        "CareLine: Dr. Asha Rao is unavailable at your original time, so your appointment is moved to "
         "Wed 5 Mar, 10:30 AM (was Tue 4 Mar, 10:30 AM)."
     )
 
