@@ -1996,3 +1996,80 @@ export function emailOutbreakBrief(doctorId: string, toEmail: string) {
     body: JSON.stringify({ doctor_id: doctorId, to_email: toEmail }),
   });
 }
+
+
+// ---------------------------------------------------------------------------
+// Voice-First AI Hospital Receptionist (/api/voice/*)
+// ---------------------------------------------------------------------------
+
+export interface VoiceConfigResponse {
+  elevenlabs_configured: boolean;
+  twilio_configured: boolean;
+  agent_id: string | null;
+  mode: "live" | "simulation";
+}
+
+export interface VoiceToolCall {
+  tool: string;
+  status: string;
+  timestamp: string;
+  args: Record<string, unknown>;
+}
+
+export interface VoiceRespondResponse {
+  reply: string;
+  language: "English" | "Hindi/Hinglish" | "Kannada";
+  state: "INTAKE" | "BOOKED" | "PREPPED" | "FOLLOW_UP" | "ESCALATED";
+  call_status: string;
+  urgency: "NORMAL" | "HIGH" | "CRITICAL";
+  diagnosis_blocked: boolean;
+  extracted_symptoms: string[];
+  handoff_summary: string | null;
+  tool_calls: VoiceToolCall[];
+}
+
+export async function getVoiceConfig(): Promise<VoiceConfigResponse> {
+  const res = await fetch(`${API_URL}/api/voice/config`);
+  if (!res.ok) {
+    return {
+      elevenlabs_configured: false,
+      twilio_configured: false,
+      agent_id: null,
+      mode: "simulation",
+    };
+  }
+  return res.json();
+}
+
+export async function sendVoiceTurn(payload: {
+  message: string;
+  journey: "new_patient" | "returning_prep" | "urgent_handoff";
+  current_state: "INTAKE" | "BOOKED" | "PREPPED" | "FOLLOW_UP" | "ESCALATED";
+  channel: string;
+}): Promise<VoiceRespondResponse> {
+  const res = await fetch(`${API_URL}/api/voice/respond`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    throw new Error(await res.text());
+  }
+  return res.json();
+}
+
+export async function triggerOutboundVoice(payload: {
+  phone: string;
+  patient_name: string;
+  reason: string;
+}): Promise<{ status: string; mode: string; timestamp: string }> {
+  const res = await fetch(`${API_URL}/api/voice/outbound`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    throw new Error(await res.text());
+  }
+  return res.json();
+}

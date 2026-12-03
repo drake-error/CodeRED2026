@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: "grid" },
+  { href: "/receptionist", label: "AI Receptionist", icon: "mic" },
   { href: "/triggers", label: "Workflows & Triggers", icon: "zap" },
   { href: "/patients", label: "Patients", icon: "users" },
   { href: "/blood-requests", label: "Blood Requests", icon: "droplet" },
