@@ -59,9 +59,35 @@ export default function SignIn() {
 
       {error && <p className="text-xs text-destructive">{error}</p>}
 
-      <Button type="submit" disabled={submitting}>
-        {submitting ? "Logging in..." : "Login"}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button type="submit" disabled={submitting}>
+          {submitting ? "Logging in..." : "Login"}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={submitting}
+          onClick={async () => {
+            setSubmitting(true);
+            setError(null);
+            try {
+              await loginWithPassword({
+                role: "doctor",
+                email: "doctor@caresync.local",
+                password: "Doctor@123",
+              });
+              router.push("/dashboard");
+            } catch (err) {
+              const text = err instanceof Error ? err.message : "Login failed";
+              setError(text.replace(/^\{"detail":"|"\}$/g, ""));
+            } finally {
+              setSubmitting(false);
+            }
+          }}
+        >
+          Demo Doctor Login (1-Click)
+        </Button>
+      </div>
 
       <p className="text-xs text-muted-foreground">
         No account? <Link href="/signUp" className="underline">Create doctor account</Link>

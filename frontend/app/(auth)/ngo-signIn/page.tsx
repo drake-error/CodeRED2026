@@ -65,9 +65,30 @@ export default function NgoSignIn() {
 
       {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
 
-      <Button type="submit" disabled={submitting}>
-        {submitting ? "Logging in..." : "Login"}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button type="submit" disabled={submitting}>
+          {submitting ? "Logging in..." : "Login"}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={submitting}
+          onClick={async () => {
+            setSubmitting(true);
+            setError(null);
+            try {
+              startSession(await ngoLogin("ngo@careline.local", "Ngo@1234"));
+              router.push("/ngo/dashboard");
+            } catch (err) {
+              setError(err instanceof Error ? err.message : "Login failed");
+            } finally {
+              setSubmitting(false);
+            }
+          }}
+        >
+          Demo NGO Login (1-Click)
+        </Button>
+      </div>
 
       <p className="text-xs text-muted-foreground">
         New NGO? <Link href="/ngo-signUp" className="underline">Register your NGO</Link>
